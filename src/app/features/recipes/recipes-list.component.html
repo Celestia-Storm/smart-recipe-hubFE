@@ -1,0 +1,75 @@
+<section class="page-header">
+  <div class="container">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+      <div>
+        <h2 class="mb-1">Recipes</h2>
+        <p class="text-muted mb-0">Explore the smart cookbook and keep it fresh.</p>
+      </div>
+      <a class="btn btn-primary" routerLink="/recipes/new">
+        <i class="bi bi-plus-circle"></i>
+        New Recipe
+      </a>
+    </div>
+
+    <div class="filters mt-4">
+      <div class="input-group">
+        <span class="input-group-text"><i class="bi bi-search"></i></span>
+        <input
+          type="search"
+          class="form-control"
+          placeholder="Search recipes or tags"
+          [value]="searchTerm()"
+          (input)="searchTerm.set(($any($event.target).value))"
+        />
+      </div>
+      <select class="form-select" [value]="sortMode()" (change)="sortMode.set($any($event.target).value)">
+        <option value="created-desc">Newest first</option>
+        <option value="created-asc">Oldest first</option>
+        <option value="title-asc">Title A-Z</option>
+      </select>
+    </div>
+  </div>
+</section>
+
+<section class="container pb-5">
+  <div class="row g-4" *ngIf="isLoading()">
+    <div class="col-md-6 col-lg-4" *ngFor="let item of [1,2,3,4,5,6]">
+      <div class="card recipe-card skeleton-card">
+        <div class="skeleton skeleton-title"></div>
+        <div class="skeleton skeleton-text"></div>
+        <div class="skeleton skeleton-text"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4" *ngIf="!isLoading() && filteredRecipes().length > 0">
+    <div class="col-md-6 col-lg-4" *ngFor="let recipe of filteredRecipes(); trackBy: trackById">
+      <div class="card recipe-card h-100">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-start mb-3">
+            <h5 class="card-title mb-0">{{ recipe.title }}</h5>
+            <span class="badge text-bg-light">
+              {{ recipe.createdAt ? (recipe.createdAt | date: 'mediumDate') : 'New' }}
+            </span>
+          </div>
+          <p class="card-text text-muted" *ngIf="recipe.description">{{ recipe.description }}</p>
+          <div class="tag-list" *ngIf="recipe.tags?.length">
+            <span class="badge rounded-pill text-bg-secondary" *ngFor="let tag of recipe.tags">{{ tag }}</span>
+          </div>
+        </div>
+        <div class="card-footer bg-transparent border-0">
+          <a class="btn btn-outline-primary w-100" [routerLink]="['/recipes', recipe.id || recipe.recipeId]">
+            View Details
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="empty-state" *ngIf="!isLoading() && filteredRecipes().length === 0">
+    <i class="bi bi-journal-bookmark"></i>
+    <h4>No recipes found</h4>
+    <p>Create your first recipe to get started.</p>
+    <a class="btn btn-primary" routerLink="/recipes/new">Create Recipe</a>
+  </div>
+</section>

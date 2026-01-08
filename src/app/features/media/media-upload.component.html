@@ -1,0 +1,20 @@
+<div
+  class="upload-zone"
+  [class.dragover]="isDragOver()"
+  (drop)="onDrop($event)"
+  (dragover)="onDragOver($event)"
+  (dragleave)="onDragLeave()"
+>
+  <i class="bi bi-cloud-upload"></i>
+  <div class="fw-semibold">Drop an image here</div>
+  <small class="text-muted">PNG, JPG, or WEBP up to {{ maxSizeMb }}MB</small>
+  <label class="btn btn-outline-primary btn-sm mt-2" [class.disabled]="isUploading()" [attr.aria-disabled]="isUploading()">
+    <input type="file" accept="image/*" hidden (change)="onFileSelected($event)" [disabled]="isUploading()" />
+    Choose File
+  </label>
+</div>
+
+<div class="upload-status" *ngIf="isUploading()">
+  <div class="spinner-border spinner-border-sm"></div>
+  <span>Uploading media...</span>
+</div>

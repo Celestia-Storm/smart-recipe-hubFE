@@ -1,0 +1,30 @@
+.upload-zone {
+  border: 2px dashed rgba(15, 23, 42, 0.2);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  text-align: center;
+  background: rgba(148, 163, 184, 0.1);
+  transition: all 0.2s ease;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.upload-zone.dragover {
+  border-color: #38bdf8;
+  background: rgba(56, 189, 248, 0.15);
+  transform: scale(1.02);
+}
+
+.upload-zone i {
+  font-size: 1.5rem;
+  color: #0ea5e9;
+}
+
+.upload-status {
+  margin-top: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: #0f172a;
+  font-weight: 500;
+}

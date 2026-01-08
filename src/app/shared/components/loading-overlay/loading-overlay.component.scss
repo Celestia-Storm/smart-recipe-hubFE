@@ -1,0 +1,19 @@
+.loading-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  backdrop-filter: blur(6px);
+}
+
+.loading-card {
+  padding: 2rem 2.5rem;
+  border-radius: 1.5rem;
+  background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+  color: #f8fafc;
+  text-align: center;
+  animation: float-in 0.4s ease;
+}

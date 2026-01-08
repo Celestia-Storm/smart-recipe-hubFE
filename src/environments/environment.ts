@@ -1,0 +1,14 @@
+export const environment = {
+  production: false,
+  RECIPE_LIST_URL: 'https://prod-07.francecentral.logic.azure.com:443/workflows/5a323cb37bdf4111826d1c1d0509b6be/triggers/When_an_HTTP_request_is_received/paths/invoke?api-version=2016-10-01&sp=%2Ftriggers%2FWhen_an_HTTP_request_is_received%2Frun&sv=1.0&sig=BTwOl7MV-KefXEYm1nVq9CsthtP7dEfpO8yuRLYqgyo',
+  RECIPE_CREATE_URL: 'https://prod-02.francecentral.logic.azure.com:443/workflows/11d79a2992ab4c00a28dfd6234ed75b8/triggers/When_an_HTTP_request_is_received/paths/invoke?api-version=2016-10-01&sp=%2Ftriggers%2FWhen_an_HTTP_request_is_received%2Frun&sv=1.0&sig=HLZshy395WClizeEclEf-bAisFz_AABHVeKJHGmMIB4',
+  RECIPE_GET_URL: 'https://prod-07.francecentral.logic.azure.com:443/workflows/4ba7a2727b4a46e4aa02a9bac763a40b/triggers/When_an_HTTP_request_is_received/paths/invoke?api-version=2016-10-01&sp=%2Ftriggers%2FWhen_an_HTTP_request_is_received%2Frun&sv=1.0&sig=r09QUwlxBVu6M9fPsdA1xquJIT7yxAp3rLR9mt2ZFWI',
+  RECIPE_UPDATE_URL: 'https://prod-25.francecentral.logic.azure.com:443/workflows/7254a9c091644138a48f06f4d75dce82/triggers/When_an_HTTP_request_is_received/paths/invoke?api-version=2016-10-01&sp=%2Ftriggers%2FWhen_an_HTTP_request_is_received%2Frun&sv=1.0&sig=-ioZ3fZh1NPm8fiWzwfbvnuae7EXR1rMCrgMC0QP-UM',
+  RECIPE_DELETE_URL: 'https://prod-09.francecentral.logic.azure.com:443/workflows/be3cebb5becb4e5da25c55f0597c785d/triggers/When_an_HTTP_request_is_received/paths/invoke?api-version=2016-10-01&sp=%2Ftriggers%2FWhen_an_HTTP_request_is_received%2Frun&sv=1.0&sig=N3d-vnH3L7RdndL_K4K0bNx1NDcqNpnncmYFv-AZh9A',
+  MEDIA_LIST_BY_RECIPE_URL: 'https://prod-21.francecentral.logic.azure.com:443/workflows/2aa794ebced2499ea84ebd2b273acf89/triggers/When_an_HTTP_request_is_received/paths/invoke?api-version=2016-10-01&sp=%2Ftriggers%2FWhen_an_HTTP_request_is_received%2Frun&sv=1.0&sig=uCmYxWz_Yr3IHTDv1dFyrW8y4wAh1phVhuZuyzNv8zw',
+  MEDIA_UPLOAD_URL: 'https://prod-21.francecentral.logic.azure.com:443/workflows/80b3b27af82c4edeae12cf6da14b2b68/triggers/When_an_HTTP_request_is_received/paths/invoke?api-version=2016-10-01&sp=%2Ftriggers%2FWhen_an_HTTP_request_is_received%2Frun&sv=1.0&sig=DzFyaxXBfD-dy-X92i6vygH7gH3a3fAJPhYeM8IgPK4',
+  MEDIA_GET_URL: 'https://prod-01.francecentral.logic.azure.com:443/workflows/3a12e962908744aa9437dda1a8d3c521/triggers/When_an_HTTP_request_is_received/paths/invoke?api-version=2016-10-01&sp=%2Ftriggers%2FWhen_an_HTTP_request_is_received%2Frun&sv=1.0&sig=DGuUuAl5oBjW0QdqGlK7HbhIY3c5jd6HCfSo8nzEbx4',
+  MEDIA_DELETE_URL: 'https://prod-12.francecentral.logic.azure.com:443/workflows/20336bdc19b047448811959f379b2ab6/triggers/When_an_HTTP_request_is_received/paths/invoke?api-version=2016-10-01&sp=%2Ftriggers%2FWhen_an_HTTP_request_is_received%2Frun&sv=1.0&sig=ineKT2kxyFBIktBNsewbbchC3oDbvBys72ZVPU6U-Bc',
+  THUMBNAIL_BASE_URL: 'https://blob4srh.blob.core.windows.net/thumbnails',
+  RAW_MEDIA_BASE_URL: 'https://blob4srh.blob.core.windows.net/raw-media'
+};

@@ -1,0 +1,54 @@
+<section class="page-header">
+  <div class="container">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <div>
+        <h2 class="mb-1">{{ isEditMode() ? 'Edit Recipe' : 'Create Recipe' }}</h2>
+        <p class="text-muted mb-0">Capture the details that make it delicious.</p>
+      </div>
+      <a class="btn btn-outline-light" routerLink="/recipes">
+        <i class="bi bi-arrow-left"></i>
+        Back to recipes
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="container pb-5">
+  <div class="form-card">
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <div class="mb-4">
+        <label class="form-label">Title</label>
+        <input type="text" class="form-control" formControlName="title" placeholder="Recipe title" />
+        <div class="text-danger mt-2" *ngIf="form.get('title')?.touched && form.get('title')?.invalid">
+          Title is required.
+        </div>
+      </div>
+
+      <div class="mb-4">
+        <label class="form-label">Description</label>
+        <textarea
+          rows="4"
+          class="form-control"
+          formControlName="description"
+          placeholder="Tell the story behind this recipe"
+        ></textarea>
+      </div>
+
+      <div class="mb-4">
+        <label class="form-label">Tags</label>
+        <app-tag-input
+          [tags]="form.value.tags ?? []"
+          (tagsChange)="form.patchValue({ tags: $event })"
+        ></app-tag-input>
+      </div>
+
+      <div class="d-flex gap-3">
+        <button type="submit" class="btn btn-primary" [disabled]="isLoading()">
+          <span *ngIf="!isLoading()">{{ isEditMode() ? 'Save Changes' : 'Create Recipe' }}</span>
+          <span *ngIf="isLoading()" class="spinner-border spinner-border-sm"></span>
+        </button>
+        <a class="btn btn-outline-secondary" routerLink="/recipes">Cancel</a>
+      </div>
+    </form>
+  </div>
+</section>

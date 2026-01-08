@@ -1,0 +1,20 @@
+<div class="tag-input">
+  <div class="tag-badges">
+    <span class="badge rounded-pill text-bg-light" *ngFor="let tag of tags">
+      {{ tag }}
+      <button type="button" class="btn btn-sm btn-link" (click)="removeTag(tag)">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </span>
+  </div>
+  <div class="input-group">
+    <input
+      type="text"
+      class="form-control"
+      [(ngModel)]="tagValue"
+      (keydown)="onKeydown($event)"
+      [placeholder]="placeholder"
+    />
+    <button type="button" class="btn btn-outline-primary" (click)="addTag()">Add</button>
+  </div>
+</div>
